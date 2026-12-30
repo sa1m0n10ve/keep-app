@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d5fbf">
+  <meta name="robots" content="noindex, nofollow">
+  <title>魚庄キープリスト管理</title>
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="魚庄キープ">
+</head>
+<body>
+  <header class="app-header">
+    <h1>魚庄キープリスト管理</h1>
+    <select id="staff" aria-label="担当者" hidden></select>
+    <button id="reload" type="button">更新</button>
+  </header>
+  <p id="demoNote" class="demo-note" hidden>お試しモード(架空のデータ・この端末の中だけ)<button id="demoReset" type="button">最初に戻す</button></p>
+
+  <form id="login" class="login" hidden>
+    <h2>パスワード</h2>
+    <input id="password" class="input" type="password" autocomplete="current-password" aria-label="パスワード" required>
+    <p id="loginError" class="error" role="alert"></p>
+    <button class="primary" type="submit">開く</button>
+  </form>
+
+  <main id="app" hidden>
+    <section id="tab-search">
+      <div class="toolbar">
+      <div class="search-bar">
+        <input id="query" class="input" type="search" placeholder="名前・番号" aria-label="名前・ひらがな・番号で探す" autocomplete="off">
+        <button id="create" class="primary" type="button">+ 新規追加</button>
+      </div>
+      <div class="list-head"><p id="count" class="muted"></p><div id="sort" class="sort" role="group" aria-label="並び替え"></div></div>
+      </div>
+      <div id="results" class="list"></div>
+    </section>
+    <section id="tab-due" hidden></section>
+    <section id="tab-flowed" hidden>
+      <div class="toolbar">
+      <div class="search-bar">
+        <input id="flowedQuery" class="input" type="search" placeholder="名前・番号" aria-label="流しリストを名前・ひらがな・番号で探す" autocomplete="off">
+      </div>
+      <div class="list-head"><p id="flowedCount" class="muted"></p><div id="flowedSort" class="sort" role="group" aria-label="並び替え"></div></div>
+      </div>
+      <div id="flowedResults" class="list"></div>
+    </section>
+    <section id="tab-history" hidden></section>
+  </main>
+
+  <nav id="tabs" class="tabs" aria-label="画面の切り替え" hidden>
+    <button type="button" data-tab="search">キープリスト</button>
+    <button type="button" data-tab="due">期限切れリスト<span id="dueBadge" class="badge" hidden></span></button>
+    <button type="button" data-tab="flowed">流しリスト</button>
+    <button type="button" data-tab="history">履歴</button>
+  </nav>
+
+  <dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="js/config.js?v=7"></script>
+  <script src="js/demo.js?v=7"></script>
+  <script src="js/api.js?v=7"></script>
+  <script src="js/app.js?v=7"></script>
+</body>
+</html>
